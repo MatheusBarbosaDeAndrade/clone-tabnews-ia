@@ -26,7 +26,23 @@ npm install     # instala dependências
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm start       # serve o build de produção
+npm run lint          # análise estática com o ESLint
+npm run format        # formata o código com o Prettier
+npm run format:check  # verifica a formatação sem alterar arquivos
 ```
+
+## Qualidade de código
+
+O projeto usa **Prettier** (formatação) e **ESLint** (análise estática). Antes de concluir uma
+alteração:
+
+1. Rode `npm run format:check` e `npm run lint`.
+2. Corrija os problemas apontados usando as próprias ferramentas (`npm run format`,
+   `npm run lint -- --fix`) antes de editar à mão.
+
+As regras ficam nos arquivos de configuração de cada ferramenta na raiz do projeto
+(`.prettierrc*`, `.prettierignore`, `eslint.config.*`). Siga-os como fonte da verdade e não
+altere regras só para fazer um erro sumir.
 
 ## Convenções
 
