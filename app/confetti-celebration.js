@@ -1,12 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Decorativo: carrega a biblioteca só depois da hidratação, fora do bundle inicial.
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function ConfettiCelebration() {
   const [size, setSize] = useState(null);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
+    if (finished) return;
+
     function updateSize() {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     }
@@ -14,9 +20,10 @@ export default function ConfettiCelebration() {
     updateSize();
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
-  }, []);
+  }, [finished]);
 
-  if (!size) return null;
+  // Ao fim da animação, desmonta o canvas e remove o listener de resize.
+  if (!size || finished) return null;
 
   return (
     <Confetti
@@ -24,6 +31,7 @@ export default function ConfettiCelebration() {
       height={size.height}
       recycle={false}
       numberOfPieces={500}
+      onConfettiComplete={() => setFinished(true)}
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
     />
   );

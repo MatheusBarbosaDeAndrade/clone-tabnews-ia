@@ -1,6 +1,8 @@
 import ConfettiCelebration from "./confetti-celebration";
 
-export const dynamic = "force-dynamic";
+// Gera a página estaticamente e a regenera em segundo plano a cada 60s (ISR),
+// evitando esperar a API do TabNews a cada requisição.
+export const revalidate = 60;
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
@@ -8,7 +10,7 @@ async function getTotalContents() {
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?page=1&per_page=1&strategy=new`,
-      { cache: "no-store" },
+      { next: { revalidate: 60 } },
     );
 
     if (!response.ok) return null;
