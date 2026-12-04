@@ -40,6 +40,10 @@ alteração:
 2. Corrija os problemas apontados usando as próprias ferramentas (`npm run format`,
    `npm run lint -- --fix`) antes de editar à mão.
 
+Um hook de pre-commit (**Husky** + **lint-staged**, configurado em `.husky/pre-commit` e
+`.lintstagedrc.json`) roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o
+commit se restar algum erro. Não use `--no-verify` para contorná-lo.
+
 As regras ficam nos arquivos de configuração de cada ferramenta na raiz do projeto
 (`.prettierrc*`, `.prettierignore`, `eslint.config.*`). Siga-os como fonte da verdade e não
 altere regras só para fazer um erro sumir.
