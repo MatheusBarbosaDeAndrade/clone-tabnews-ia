@@ -4,12 +4,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "16.2.12",
     "react": "19.3.1",
     "react-confetti": "6.4.0",
     "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
   }
 }

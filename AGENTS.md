@@ -26,6 +26,8 @@ npm install     # instala dependências
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm start       # serve o build de produção
+npm run format        # formata o código com o Prettier
+npm run format:check  # verifica a formatação sem alterar arquivos
 ```
 
 ## Convenções
