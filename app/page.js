@@ -4,7 +4,7 @@ import ConfettiCelebration from "./confetti-celebration";
 // evitando esperar a API do TabNews a cada requisição.
 export const revalidate = 60;
 
-const TABNEWS_URL = 'https://www.tabnews.com.br'
+const TABNEWS_URL = "https://www.tabnews.com.br";
 
 async function getTotalContents() {
   try {
