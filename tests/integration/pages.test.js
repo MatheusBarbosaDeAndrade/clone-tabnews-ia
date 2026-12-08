@@ -3,12 +3,14 @@ import { describe, expect, inject, test } from "vitest";
 const baseUrl = inject("baseUrl");
 
 describe("GET /", () => {
-  test("retorna 200 com o texto Em Construção", async () => {
+  test("retorna 200 com o título Em Construção", async () => {
     const response = await fetch(`${baseUrl}/`);
     const html = await response.text();
 
     expect(response.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    // Verifica o <h1>, e não o HTML inteiro: o <title> da página também
+    // contém "Em Construção" e mascararia uma quebra no conteúdo.
+    expect(html).toMatch(/<h1[^>]*>Em Construção<\/h1>/);
   });
 });
 
