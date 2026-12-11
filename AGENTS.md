@@ -26,11 +26,30 @@ npm install     # instala dependências
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm start       # serve o build de produção
-npm test        # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
+npm test        # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor (requer o banco no ar: `npm run services:up`)
 npm run lint          # análise estática com o ESLint
 npm run format        # formata o código com o Prettier
 npm run format:check  # verifica a formatação sem alterar arquivos
+npm run services:up   # sobe o PostgreSQL local no Docker (infra/compose.yaml)
+npm run services:stop # para o contêiner do banco
+npm run services:down # remove o contêiner do banco
 ```
+
+## Banco de dados local
+
+PostgreSQL 19.0 rodando no Docker, definido em `infra/compose.yaml`. As credenciais de
+desenvolvimento ficam em `.env.development` (somente para uso local).
+
+## Testes
+
+**Toda rota precisa de um teste E2E.** O teste faz requisições HTTP ao servidor de verdade
+(subido por `tests/global-setup.js`), que por sua vez acessa o banco de dados de verdade. Não use
+mocks do banco nem chame o handler da rota diretamente.
+
+- Os testes ficam em `tests/integration/`, espelhando o caminho da rota (ex.: a rota
+  `/api/v1/status` é testada em `tests/integration/api/v1/status/get.test.js`, um arquivo por método HTTP).
+- O banco local precisa estar no ar antes de `npm test` (`npm run services:up`); o servidor de
+  testes lê as credenciais de `.env.development`.
 
 ## Qualidade de código
 
