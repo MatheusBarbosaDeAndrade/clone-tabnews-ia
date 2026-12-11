@@ -20,9 +20,3 @@ describe("GET /api/v1/status", () => {
     });
   });
 });
-
-describe("GET /api/v1/status sem verificação", () => {
-  test("não verifica nada", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
-});
