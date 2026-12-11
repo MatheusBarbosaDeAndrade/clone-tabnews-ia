@@ -20,6 +20,10 @@ async function waitForServer() {
 }
 
 export default async function setup({ provide }) {
+  // O `next start` roda em modo de produção e não lê o `.env.development`
+  // sozinho; carrega as credenciais do banco local para o servidor de testes.
+  process.loadEnvFile(".env.development");
+
   // Usa o build gerado por `next build` (rodado pelo script `npm test`).
   const server = spawn("npx", ["next", "start", "--port", String(PORT)], {
     stdio: "inherit",
